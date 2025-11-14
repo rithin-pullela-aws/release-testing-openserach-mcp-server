@@ -1,0 +1,263 @@
+Log file: test_logs/aws_profile_cli/aws_profile_cli_20251113_162213.log
+
+============================================================
+Testing 19 tools
+Test Index: example-index
+============================================================
+
+Connecting to MCP server...
+Connected successfully, starting tool tests...
+
+============================================================
+Testing ListIndexTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: All indices information:
+[
+  {
+    "health": "green",
+    "status": "open",
+    "index": ".plugins-ml-model-group",
+    "uuid": "znDIVT1ZR7CYBp-h_2hRYA",
+    "pri": "1",
+    "rep": "1",
+    "docs.coun...
+
+============================================================
+Testing ClusterHealthTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: {"cluster_name": "REDACTED:example-cluster-plugins-ml-fgac1", "status": "yellow", "timed_out": false, "number_of_nodes": 6, "number_of_data_nodes": 3, "discovered_master": true, "discovered_cluster_mana...
+
+============================================================
+Testing CountTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: {"count": 1081, "_shards": {"total": 90, "successful": 90, "skipped": 0, "failed": 0}}
+
+============================================================
+Testing GenericOpenSearchApiTool
+Arguments: {
+  "path": "/_cluster/health"
+}
+Status: ✓ SUCCESS
+Content: OpenSearch API Response (GET /_cluster/health):
+{
+  "cluster_name": "REDACTED:example-cluster-plugins-ml-fgac1",
+  "status": "yellow",
+  "timed_out": false,
+  "number_of_nodes": 6,
+  "number_of_data_nod...
+
+============================================================
+Testing IndexMappingTool
+Arguments: {
+  "index": "example-index"
+}
+Status: ✓ SUCCESS
+Content: Mapping for example-index:
+{
+  "example-index": {
+    "mappings": {
+      "properties": {
+        "petal_length_in_cm": {
+          "type": "float"
+        },
+        "petal_width_in_cm": {
+          "type"...
+
+============================================================
+Testing SearchIndexTool
+Arguments: {
+  "query": {
+    "query": {
+      "match_all": {}
+    }
+  },
+  "index": "example-index"
+}
+Status: ✓ SUCCESS
+Content: Search results from example-index:
+{
+  "took": 2,
+  "timed_out": false,
+  "_shards": {
+    "total": 5,
+    "successful": 5,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value"...
+
+============================================================
+Testing GetShardsTool
+Arguments: {
+  "index": "example-index"
+}
+Status: ✓ SUCCESS
+Content: index | shard | prirep | state | docs | store | ip | node
+example-index | 0 | p | STARTED | 4 | 5.7kb | x.x.x.x | 9e6d2e30fafcdfd7222ec7fb645286de
+example-index | 0 | r | STARTED | 4 | 5.7kb | x.x.x.x | 61e...
+
+============================================================
+Testing ExplainTool
+Arguments: {
+  "id": "doc123",
+  "body": {
+    "query": {
+      "match_all": {}
+    }
+  },
+  "index": "example-index"
+}
+Status: ✗ ERROR
+Content: Error: NotFoundError(404, '{"_index":"example-index","_id":"doc123","matched":false}')
+
+============================================================
+Testing GetIndexInfoTool
+Arguments: {
+  "index": "example-index"
+}
+Status: ✓ SUCCESS
+Content: Detailed information for index: example-index:
+{
+  "example-index": {
+    "aliases": {},
+    "mappings": {
+      "properties": {
+        "petal_length_in_cm": {
+          "type": "float"
+        },
+        ...
+
+============================================================
+Testing GetIndexStatsTool
+Arguments: {
+  "index": "example-index"
+}
+Status: ✓ SUCCESS
+Content: Statistics for index: example-index:
+{
+  "_shards": {
+    "total": 10,
+    "successful": 10,
+    "failed": 0
+  },
+  "_all": {
+    "primaries": {
+      "docs": {
+        "count": 12,
+        "deleted": 0
+...
+
+============================================================
+Testing MsearchTool
+Arguments: {
+  "body": [
+    {
+      "index": "example-index"
+    },
+    {
+      "query": {
+        "match_all": {}
+      }
+    }
+  ],
+  "index": "example-index"
+}
+Status: ✓ SUCCESS
+Content: {"took": 3, "responses": [{"took": 2, "timed_out": false, "_shards": {"total": 5, "successful": 5, "skipped": 0, "failed": 0}, "hits": {"total": {"value": 12, "relation": "eq"}, "max_score": 1.0, "hit...
+
+============================================================
+Testing GetClusterStateTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: Cluster state information:
+{
+  "cluster_name": "REDACTED:example-cluster-plugins-ml-fgac1",
+  "cluster_uuid": "XX8t1FO0SACJ2HPxkdxPaQ",
+  "version": 4769,
+  "state_uuid": "IDD8vOTNToqDxC32pKNWGw",
+  "ma...
+
+============================================================
+Testing GetSegmentsTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: Segment information for all indices:
+index | shard | prirep | segment | generation | docs.count | docs.deleted | size | memory.bookkeeping | memory.vectors | memory.docvalues | memory.terms | version
+...
+
+============================================================
+Testing CatNodesTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: Node information for the cluster:
+ip | heap.percent | ram.percent | cpu | load_1m | load_5m | load_15m | node.role | node.roles | cluster_manager | name
+x.x.x.x | 51 | 94 | 1 | 0.11 | 0.28 | 0.32 | di...
+
+============================================================
+Testing GetQueryInsightsTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: Query insights from /_insights/top_queries endpoint:
+{
+  "top_queries": [
+    {
+      "timestamp": 1763079421984,
+      "id": "b5b78421-70c4-45ee-950c-3e5e1acbf603",
+      "phase_latency_map": {
+     ...
+
+============================================================
+Testing GetNodesHotThreadsTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: Hot threads information from /_nodes/hot_threads endpoint:
+::: {f0be7f443039910565daa0bb5bcf80c3}{yScoMaauSeS01jjWh1zHtg}{LcIeCAxMT3-R3r0-9MTJAA}{x.x.x.x}{x.x.x.x:9300}{dir}{dp_version=20210501, admis...
+
+============================================================
+Testing GetAllocationTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: Allocation information from /_cat/allocation endpoint:
+shards | disk.indices | disk.used | disk.avail | disk.total | disk.percent | host | ip | node
+62 | 1.1mb | 669.4mb | 97.5gb | 98.2gb | 0 | x.x.x....
+
+============================================================
+Testing GetNodesTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: Detailed node information for all nodes:
+{
+  "_nodes": {
+    "total": 6,
+    "successful": 6,
+    "failed": 0
+  },
+  "cluster_name": "REDACTED:example-cluster-plugins-ml-fgac1",
+  "nodes": {
+    "yScoMa...
+
+============================================================
+Testing GetLongRunningTasksTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: Top 7 long-running tasks sorted by running time:
+action | task_id | parent_task_id | type | start_time | timestamp | running_time | ip | node
+cluster:monitor/tasks/lists | Grgmr7fJRdewzGvD4VWCyw:66641...
+
+============================================================
+aws_profile_cli SUMMARY
+============================================================
+Total tools tested: 19
+✓ Successful: 18
+✗ Errors: 1
+✗ Exceptions: 0
+
+Failed tools:
+  ✗ ExplainTool (error)
+    Error: NotFoundError(404, '{"_index":"example-index","_id":"doc123","matched":false}')
+============================================================

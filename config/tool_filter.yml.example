@@ -1,0 +1,5 @@
+tool_filters:
+  enabled_tools_regex:
+  - .*
+  settings:
+    allow_write: true

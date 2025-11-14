@@ -1,0 +1,41 @@
+version: '1.0'
+clusters:
+  cluster1-basic-auth-ssl:
+    opensearch_url: https://your-opensearch-cluster.us-east-1.es.amazonaws.com
+    opensearch_username: your-username
+    opensearch_password: your-password
+  cluster2-basic-auth-no-ssl:
+    opensearch_url: https://localhost:9200
+    opensearch_username: admin
+    opensearch_password: your-password
+    ssl_verify: false
+  cluster4-iam-role:
+    opensearch_url: https://your-opensearch-cluster.us-east-1.es.amazonaws.com
+    iam_arn: arn:aws:iam::YOUR_ACCOUNT_ID:role/YOUR_ROLE_NAME
+    aws_region: us-east-1
+    profile: mcp-server-role
+  header-auth-cluster:
+    opensearch_header_auth: true
+    opensearch_url: https://your-opensearch-cluster.us-east-1.es.amazonaws.com
+tool_filters:
+  enabled_tools:
+  - ListIndexTool
+  - ClusterHealthTool
+  - CountTool
+  - GenericOpenSearchApiTool
+  - IndexMappingTool
+  - SearchIndexTool
+  - GetShardsTool
+  - ExplainTool
+  - GetIndexInfoTool
+  - GetIndexStatsTool
+  - MsearchTool
+  - GetClusterStateTool
+  - GetSegmentsTool
+  - CatNodesTool
+  - GetQueryInsightsTool
+  - GetNodesHotThreadsTool
+  - GetAllocationTool
+  - GetNodesTool
+  - GetLongRunningTasksTool
+

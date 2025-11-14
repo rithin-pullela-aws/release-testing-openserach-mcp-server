@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+venv/
+env/
+ENV/
+
+# Test logs (sanitized logs are included as examples)
+# test_logs/
+
+# Config files with sensitive credentials (keep .example files)
+config/test_clusters.yml
+config/mcp_server_multi_mode.yml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# AWS credentials backup
+~/.aws/credentials.backup

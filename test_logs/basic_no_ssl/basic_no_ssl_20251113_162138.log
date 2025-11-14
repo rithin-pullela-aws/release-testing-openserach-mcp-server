@@ -1,0 +1,264 @@
+Log file: test_logs/basic_no_ssl/basic_no_ssl_20251113_162138.log
+
+============================================================
+Testing 19 tools
+Test Index: example-index
+============================================================
+
+Connecting to MCP server...
+Connected successfully, starting tool tests...
+
+============================================================
+Testing ListIndexTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: All indices information:
+[
+  {
+    "health": "green",
+    "status": "open",
+    "index": ".plugins-ml-model-group",
+    "uuid": "PU8uqfbOSeel_vS0eutfBA",
+    "pri": "1",
+    "rep": "0",
+    "docs.coun...
+
+============================================================
+Testing ClusterHealthTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: {"cluster_name": "opensearch-cluster", "status": "yellow", "timed_out": false, "number_of_nodes": 1, "number_of_data_nodes": 1, "discovered_master": true, "discovered_cluster_manager": true, "active_p...
+
+============================================================
+Testing CountTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: {"count": 2715, "_shards": {"total": 17, "successful": 17, "skipped": 0, "failed": 0}}
+
+============================================================
+Testing GenericOpenSearchApiTool
+Arguments: {
+  "path": "/_cluster/health"
+}
+Status: ✓ SUCCESS
+Content: OpenSearch API Response (GET /_cluster/health):
+{
+  "cluster_name": "opensearch-cluster",
+  "status": "yellow",
+  "timed_out": false,
+  "number_of_nodes": 1,
+  "number_of_data_nodes": 1,
+  "discovered...
+
+============================================================
+Testing IndexMappingTool
+Arguments: {
+  "index": "example-index"
+}
+Status: ✓ SUCCESS
+Content: Mapping for example-index:
+{
+  "example-index": {
+    "mappings": {
+      "properties": {
+        "average_rating": {
+          "type": "float"
+        },
+        "bought_together": {
+          "typ...
+
+============================================================
+Testing SearchIndexTool
+Arguments: {
+  "query": {
+    "query": {
+      "match_all": {}
+    }
+  },
+  "index": "example-index"
+}
+Status: ✓ SUCCESS
+Content: Search results from example-index:
+{
+  "took": 0,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "va...
+
+============================================================
+Testing GetShardsTool
+Arguments: {
+  "index": "example-index"
+}
+Status: ✓ SUCCESS
+Content: index | shard | prirep | state | docs | store | ip | node
+example-index | 0 | p | STARTED | 37 | 17.2kb | 172.18.0.3 | opensearch-node1
+example-index | 0 | r | UNASSIGNED | None | None | None | None...
+
+============================================================
+Testing ExplainTool
+Arguments: {
+  "id": "doc123",
+  "body": {
+    "query": {
+      "match_all": {}
+    }
+  },
+  "index": "example-index"
+}
+Status: ✗ ERROR
+Content: Error: NotFoundError(404, '{"_index":"example-index","_id":"doc123","matched":false}')
+
+============================================================
+Testing GetIndexInfoTool
+Arguments: {
+  "index": "example-index"
+}
+Status: ✓ SUCCESS
+Content: Detailed information for index: example-index:
+{
+  "example-index": {
+    "aliases": {},
+    "mappings": {
+      "properties": {
+        "average_rating": {
+          "type": "float"
+        },
+    ...
+
+============================================================
+Testing GetIndexStatsTool
+Arguments: {
+  "index": "example-index"
+}
+Status: ✓ SUCCESS
+Content: Statistics for index: example-index:
+{
+  "_shards": {
+    "total": 2,
+    "successful": 1,
+    "failed": 0
+  },
+  "_all": {
+    "primaries": {
+      "docs": {
+        "count": 37,
+        "deleted": ...
+
+============================================================
+Testing MsearchTool
+Arguments: {
+  "body": [
+    {
+      "index": "example-index"
+    },
+    {
+      "query": {
+        "match_all": {}
+      }
+    }
+  ],
+  "index": "example-index"
+}
+Status: ✓ SUCCESS
+Content: {"took": 1, "responses": [{"took": 1, "timed_out": false, "_shards": {"total": 1, "successful": 1, "skipped": 0, "failed": 0}, "hits": {"total": {"value": 37, "relation": "eq"}, "max_score": 1.0, "hit...
+
+============================================================
+Testing GetClusterStateTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: Cluster state information:
+{
+  "cluster_name": "opensearch-cluster",
+  "cluster_uuid": "Y_qO4Zx4QYCbp_qiEMdp_g",
+  "version": 85,
+  "state_uuid": "QB4n__plQRClbLddXTM9JQ",
+  "master_node": "_u1ZckDUSb...
+
+============================================================
+Testing GetSegmentsTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: Segment information for all indices:
+index | shard | prirep | segment | generation | docs.count | docs.deleted | size | memory.bookkeeping | memory.vectors | memory.docvalues | memory.terms | version
+...
+
+============================================================
+Testing CatNodesTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: Node information for the cluster:
+ip | heap.percent | ram.percent | cpu | load_1m | load_5m | load_15m | node.role | node.roles | cluster_manager | name
+172.18.0.3 | 61 | 27 | 0 | 0.50 | 0.58 | 0.56 |...
+
+============================================================
+Testing GetQueryInsightsTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: Query insights from /_insights/top_queries endpoint:
+{
+  "top_queries": [
+    {
+      "timestamp": 1763079373148,
+      "id": "dd636fa5-3f76-4f79-8a65-6365925f3ff6",
+      "task_resource_usages": [
+  ...
+
+============================================================
+Testing GetNodesHotThreadsTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: Hot threads information from /_nodes/hot_threads endpoint:
+::: {opensearch-node1}{_u1ZckDUSbCfWRuoo9NGPg}{32i_pWQ_R06P2pBvLL89lw}{172.18.0.3}{172.18.0.3:9300}{dimr}{shard_indexing_pressure_enabled=tru...
+
+============================================================
+Testing GetAllocationTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: Allocation information from /_cat/allocation endpoint:
+shards | disk.indices | disk.used | disk.avail | disk.total | disk.percent | host | ip | node
+19 | 1.7mb | 52.1gb | 57.5gb | 109.6gb | 47 | 172.1...
+
+============================================================
+Testing GetNodesTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: Detailed node information for all nodes:
+{
+  "_nodes": {
+    "total": 1,
+    "successful": 1,
+    "failed": 0
+  },
+  "cluster_name": "opensearch-cluster",
+  "nodes": {
+    "_u1ZckDUSbCfWRuoo9NGPg": {
+...
+
+============================================================
+Testing GetLongRunningTasksTool
+Arguments: {}
+Status: ✓ SUCCESS
+Content: Top 2 long-running tasks sorted by running time:
+action | task_id | parent_task_id | type | start_time | timestamp | running_time | ip | node
+cluster:monitor/tasks/lists | _u1ZckDUSbCfWRuoo9NGPg:15738...
+
+============================================================
+basic_no_ssl SUMMARY
+============================================================
+Total tools tested: 19
+✓ Successful: 18
+✗ Errors: 1
+✗ Exceptions: 0
+
+Failed tools:
+  ✗ ExplainTool (error)
+    Error: NotFoundError(404, '{"_index":"example-index","_id":"doc123","matched":false}')
+============================================================

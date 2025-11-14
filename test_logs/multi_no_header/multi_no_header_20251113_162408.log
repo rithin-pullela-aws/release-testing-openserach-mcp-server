@@ -1,0 +1,121 @@
+Log file: test_logs/multi_no_header/multi_no_header_20251113_162408.log
+Console output disabled - all logs written to file only
+
+================================================================================
+CLUSTER 1/2: cluster2-basic-auth-no-ssl
+================================================================================
+
+============================================================
+Testing 19 tools
+Cluster: cluster2-basic-auth-no-ssl
+Test Index: example-index
+============================================================
+
+Connecting to MCP server...
+Connected successfully, starting tool tests...
+[1/19] Testing ListIndexTool on cluster2-basic-auth-no-ssl
+  ✓ ListIndexTool: SUCCESS
+[2/19] Testing ClusterHealthTool on cluster2-basic-auth-no-ssl
+  ✓ ClusterHealthTool: SUCCESS
+[3/19] Testing CountTool on cluster2-basic-auth-no-ssl
+  ✓ CountTool: SUCCESS
+[4/19] Testing GenericOpenSearchApiTool on cluster2-basic-auth-no-ssl
+  ✓ GenericOpenSearchApiTool: SUCCESS
+[5/19] Testing IndexMappingTool on cluster2-basic-auth-no-ssl
+  ✓ IndexMappingTool: SUCCESS
+[6/19] Testing SearchIndexTool on cluster2-basic-auth-no-ssl
+  ✓ SearchIndexTool: SUCCESS
+[7/19] Testing GetShardsTool on cluster2-basic-auth-no-ssl
+  ✓ GetShardsTool: SUCCESS
+[8/19] Testing ExplainTool on cluster2-basic-auth-no-ssl
+  ✗ ExplainTool: ERROR
+[9/19] Testing GetIndexInfoTool on cluster2-basic-auth-no-ssl
+  ✓ GetIndexInfoTool: SUCCESS
+[10/19] Testing GetIndexStatsTool on cluster2-basic-auth-no-ssl
+  ✓ GetIndexStatsTool: SUCCESS
+[11/19] Testing MsearchTool on cluster2-basic-auth-no-ssl
+  ✓ MsearchTool: SUCCESS
+[12/19] Testing GetClusterStateTool on cluster2-basic-auth-no-ssl
+  ✓ GetClusterStateTool: SUCCESS
+[13/19] Testing GetSegmentsTool on cluster2-basic-auth-no-ssl
+  ✓ GetSegmentsTool: SUCCESS
+[14/19] Testing CatNodesTool on cluster2-basic-auth-no-ssl
+  ✓ CatNodesTool: SUCCESS
+[15/19] Testing GetQueryInsightsTool on cluster2-basic-auth-no-ssl
+  ✓ GetQueryInsightsTool: SUCCESS
+[16/19] Testing GetNodesHotThreadsTool on cluster2-basic-auth-no-ssl
+  ✓ GetNodesHotThreadsTool: SUCCESS
+[17/19] Testing GetAllocationTool on cluster2-basic-auth-no-ssl
+  ✓ GetAllocationTool: SUCCESS
+[18/19] Testing GetNodesTool on cluster2-basic-auth-no-ssl
+  ✓ GetNodesTool: SUCCESS
+[19/19] Testing GetLongRunningTasksTool on cluster2-basic-auth-no-ssl
+  ✓ GetLongRunningTasksTool: SUCCESS
+
+✓ cluster2-basic-auth-no-ssl: 18/19 tools passed
+
+================================================================================
+CLUSTER 2/2: cluster4-iam-role
+================================================================================
+
+============================================================
+Testing 19 tools
+Cluster: cluster4-iam-role
+Test Index: example-index
+============================================================
+
+Connecting to MCP server...
+Connected successfully, starting tool tests...
+[1/19] Testing ListIndexTool on cluster4-iam-role
+  ✓ ListIndexTool: SUCCESS
+[2/19] Testing ClusterHealthTool on cluster4-iam-role
+  ✓ ClusterHealthTool: SUCCESS
+[3/19] Testing CountTool on cluster4-iam-role
+  ✓ CountTool: SUCCESS
+[4/19] Testing GenericOpenSearchApiTool on cluster4-iam-role
+  ✓ GenericOpenSearchApiTool: SUCCESS
+[5/19] Testing IndexMappingTool on cluster4-iam-role
+  ✓ IndexMappingTool: SUCCESS
+[6/19] Testing SearchIndexTool on cluster4-iam-role
+  ✓ SearchIndexTool: SUCCESS
+[7/19] Testing GetShardsTool on cluster4-iam-role
+  ✓ GetShardsTool: SUCCESS
+[8/19] Testing ExplainTool on cluster4-iam-role
+  ✗ ExplainTool: ERROR
+[9/19] Testing GetIndexInfoTool on cluster4-iam-role
+  ✓ GetIndexInfoTool: SUCCESS
+[10/19] Testing GetIndexStatsTool on cluster4-iam-role
+  ✓ GetIndexStatsTool: SUCCESS
+[11/19] Testing MsearchTool on cluster4-iam-role
+  ✓ MsearchTool: SUCCESS
+[12/19] Testing GetClusterStateTool on cluster4-iam-role
+  ✓ GetClusterStateTool: SUCCESS
+[13/19] Testing GetSegmentsTool on cluster4-iam-role
+  ✓ GetSegmentsTool: SUCCESS
+[14/19] Testing CatNodesTool on cluster4-iam-role
+  ✓ CatNodesTool: SUCCESS
+[15/19] Testing GetQueryInsightsTool on cluster4-iam-role
+  ✓ GetQueryInsightsTool: SUCCESS
+[16/19] Testing GetNodesHotThreadsTool on cluster4-iam-role
+  ✓ GetNodesHotThreadsTool: SUCCESS
+[17/19] Testing GetAllocationTool on cluster4-iam-role
+  ✓ GetAllocationTool: SUCCESS
+[18/19] Testing GetNodesTool on cluster4-iam-role
+  ✓ GetNodesTool: SUCCESS
+[19/19] Testing GetLongRunningTasksTool on cluster4-iam-role
+  ✓ GetLongRunningTasksTool: SUCCESS
+
+✓ cluster4-iam-role: 18/19 tools passed
+
+============================================================
+multi_no_header SUMMARY
+============================================================
+Total tools tested: 19
+✓ Successful: 18
+✗ Errors: 1
+✗ Exceptions: 0
+
+Failed tools:
+  ✗ ExplainTool (error)
+    Error: NotFoundError(404, '{"_index":"example-index","_id":"doc123","matched":false}')
+============================================================
